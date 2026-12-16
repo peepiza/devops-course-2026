@@ -10,3 +10,7 @@ sudo docker compose ps
 ```
 
 `dashboard.template.json` — подготовленный шаблон с пятью PromQL-панелями. После реального запуска импортируйте его, смените исходный пароль через Grafana и сохраните экспорт под именем dashboard.json.
+
+## Результат на GitHub-hosted Ubuntu
+
+dashboard.json получен через API Grafana после down/up в [успешном эксперименте](https://github.com/peepiza/devops-course-2026/actions/runs/49869308507). Для повторения запустите Re-run jobs у этого workflow. Он использует loopback временного runner. Доказательства и экспорт доступны в артефакте pr14-monitoring-evidence. Предоставляемая CI среда завершается после работы задания.
