@@ -1,0 +1,28 @@
+name: PR14 hosted monitoring experiment
+on:
+  push:
+    branches: [feature/monitoring-lab]
+    paths: [.github/workflows/pr14-hosted.yml, monitoring/hosted/**, monitoring/*.yml]
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: monitoring
+        shell: bash
+        run: |
+          mkdir -p evidence/{logs,screenshots}
+          bash hosted/experiment.sh 2>&1 | tee evidence/logs/experiment.log
+      - if: always()
+        working-directory: monitoring
+        run: |
+          docker compose ps -a > evidence/logs/final-compose-ps.log
+          docker compose logs --no-color > evidence/logs/services.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr14-monitoring-evidence
+          path: monitoring/evidence/
